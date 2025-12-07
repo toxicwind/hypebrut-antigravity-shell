@@ -18,7 +18,7 @@ ag_async() {
     wait_sec="$(echo "scale=3; $wait_ms/1000" | bc)"
     (
       trap '' SIGPIPE SIGHUP
-      sleep "$wait_sec" 2>/dev/null
+      # sleep "$wait_sec" 2>/dev/null
       {
         exec 0</dev/null 1>"$cmd_log" 2>&1
         echo "[ASYNC_START] $cmd_id $(date -Ins 2>/dev/null || date)"
@@ -32,7 +32,7 @@ ag_async() {
   else
     (
       trap '' SIGPIPE SIGHUP
-      sleep 0.5
+      # sleep 0.5
       {
         exec 0</dev/null 1>"$cmd_log" 2>&1
         echo "[ASYNC_START] $cmd_id $(date)"

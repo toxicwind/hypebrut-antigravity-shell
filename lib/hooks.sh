@@ -6,6 +6,20 @@
 # ---------------------------------------------------------------------------
 # Pre-exec/Pre-cmd hooks
 # ---------------------------------------------------------------------------
+__ag_log_cmd() {
+  local cmd="$1"
+  local ec="$2"
+  local timestamp
+  timestamp="$(date -Ins 2>/dev/null || date)"
+  
+  if [[ -n "${AG_CMD_LOG_FILE:-}" ]]; then
+    # JSONL format: escape quotes and backslashes
+    local safe_cmd="${cmd//\\/\\\\}"
+    safe_cmd="${safe_cmd//\"/\\\"}"
+    echo "{\"timestamp\":\"$timestamp\",\"command\":\"$safe_cmd\",\"exit_code\":$ec}" >> "$AG_CMD_LOG_FILE"
+  fi
+}
+
 __ag_preexec() {
   __ag_last_command="$BASH_COMMAND"
   if command -v date > /dev/null 2>&1; then

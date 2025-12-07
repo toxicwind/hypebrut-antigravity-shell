@@ -51,9 +51,9 @@ while [ -h "$SOURCE" ]; do # resolve $SOURCE until the file is no longer a symli
 done
 DIR="$( cd -P "$( dirname "$SOURCE" )" && pwd )"
 
-source "$DIR/json-wrappers.bash"
-source "$DIR/async.bash"
-source "$DIR/integration.bash"
+source "$DIR/lib/commands.sh"
+source "$DIR/lib/async.sh"
+source "$DIR/lib/hooks.sh"
 
 # ---------------------------------------------------------------------------
 # Job Control

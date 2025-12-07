@@ -9,8 +9,21 @@ set -euo pipefail
 
 SHELL_BIN="/usr/bin/bash"
 STDBUF_BIN="/usr/bin/stdbuf"
-DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
-INIT_FILE="$DIR/init.bash"
+# Resolve true path of this script to handle symlinks
+resolve_source() {
+  local src="$1"
+  local dir
+  while [ -h "$src" ]; do
+    dir="$( cd -P "$( dirname "$src" )" >/dev/null 2>&1 && pwd )"
+    src="$( readlink "$src" )"
+    [[ $src != /* ]] && src="$dir/$src"
+  done
+  echo "$src"
+}
+
+REAL_SOURCE="$(resolve_source "${BASH_SOURCE[0]}")"
+DIR="$( cd -P "$( dirname "$REAL_SOURCE" )" >/dev/null 2>&1 && pwd )"
+INIT_FILE="$DIR/init.sh"
 
 # Self-healing permissions
 if [[ ! -x "$0" ]]; then
